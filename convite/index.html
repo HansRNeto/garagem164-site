@@ -43,7 +43,6 @@
   .botao.sec { background: transparent; color: var(--texto); border: 1.5px solid var(--linha); }
   .turma { margin: 10px 0 0; color: var(--amarelo); font-weight: 600; font-size: 15px; }
   .turma:empty { display: none; }
-  .breve { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #16181c; background: var(--fraco); border-radius: 4px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
   .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
   .pessoa { display: flex; gap: 14px; align-items: center; }
   .avatar { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--amarelo); color: #16181c; display: flex; align-items: center; justify-content: center; font: 800 italic 22px "Barlow Condensed", sans-serif; }
@@ -79,6 +78,21 @@
   .antesdepois img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linha); }
   .antesdepois figcaption { margin-top: 6px; font-size: 13px; color: var(--fraco); text-align: center; }
   .seta { color: var(--amarelo); font-size: 26px; font-weight: 700; }
+  .obras { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .obra { position: relative; overflow: hidden; border-radius: 16px; padding: 46px 18px 18px; background: linear-gradient(160deg, #26282e 0%, #1a1b20 70%); border: 1px solid var(--linha); isolation: isolate; transition: transform .2s, border-color .2s; }
+  .obra::before { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(135deg, #ffffff06 0 2px, transparent 2px 14px); }
+  .obra::after { content: ""; position: absolute; top: 0; left: -60%; width: 45%; height: 100%; z-index: -1; background: linear-gradient(100deg, transparent, #ffd40014, transparent); animation: brilho 5s ease-in-out infinite; }
+  .obra:nth-child(2)::after { animation-delay: 1.2s; } .obra:nth-child(3)::after { animation-delay: 2.4s; } .obra:nth-child(4)::after { animation-delay: 3.6s; }
+  @keyframes brilho { 0%, 60% { left: -60%; } 100% { left: 120%; } }
+  .obra:hover { transform: translateY(-3px); border-color: #ffd40066; }
+  .fita { position: absolute; top: 0; left: 0; right: 0; height: 28px; background: repeating-linear-gradient(-45deg, var(--amarelo) 0 14px, #16181c 14px 28px); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #00000055; }
+  .fita span { background: #16181c; color: var(--amarelo); font: 800 italic 14px/1 "Barlow Condensed", sans-serif; letter-spacing: 2px; padding: 5px 12px; border-radius: 3px; border: 1px solid var(--amarelo); }
+  .obra-ic { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, #3a3418, #16181c 70%); border: 2px dashed #ffd40088; margin-bottom: 12px; }
+  .obra h3 { margin: 0 0 4px; font-size: 19px; }
+  .obra p { margin: 0 0 14px; color: var(--fraco); font-size: 15px; }
+  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--amarelo); }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amarelo); box-shadow: 0 0 0 0 #ffd40088; animation: pulso 2s infinite; }
+  @keyframes pulso { 0% { box-shadow: 0 0 0 0 #ffd40088; } 70% { box-shadow: 0 0 0 8px #ffd40000; } 100% { box-shadow: 0 0 0 0 #ffd40000; } }
   ul.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
   ul.lista li { position: relative; padding-left: 28px; color: #d9dce1; }
   ul.lista li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 10px; height: 10px; border-radius: 2px; background: var(--amarelo); transform: rotate(45deg); }
@@ -210,11 +224,36 @@
 
   <section aria-labelledby="t-vem">
     <h2 id="t-vem" class="titulo">Vem aí</h2>
-    <div class="grade">
-      <div class="card"><h3>Alerta de lançamentos <span class="breve">EM BREVE</span></h3><p>Aviso quando sair um carrinho da sua wishlist.</p></div>
-      <div class="card"><h3>Lojas parceiras <span class="breve">EM BREVE</span></h3><p>Veja o que chegou nas lojas perto de você e reserve.</p></div>
-      <div class="card"><h3>Trocas <span class="breve">EM BREVE</span></h3><p>Combine trocas com outros colecionadores, direto pelo app.</p></div>
-      <div class="card"><h3>Android <span class="breve">EM BREVE</span></h3><p>A versão para Android vem depois do beta no iPhone. <a id="android" href="#">Quero ser avisado</a></p></div>
+    <p style="margin:-6px 0 18px;color:var(--fraco)">A garagem ainda está em obra. Isto é o que estamos construindo:</p>
+    <div class="obras">
+      <article class="obra">
+        <div class="fita" aria-hidden="true"><span>EM BREVE</span></div>
+        <div class="obra-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+        <h3>Alerta de lançamentos</h3>
+        <p>Aviso na hora quando sair um carrinho da sua wishlist.</p>
+        <span class="status">Em construção</span>
+      </article>
+      <article class="obra">
+        <div class="fita" aria-hidden="true"><span>EM BREVE</span></div>
+        <div class="obra-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/></svg></div>
+        <h3>Lojas parceiras</h3>
+        <p>Veja o que chegou nas lojas perto de você e reserve antes de ir.</p>
+        <span class="status">Em construção</span>
+      </article>
+      <article class="obra">
+        <div class="fita" aria-hidden="true"><span>EM BREVE</span></div>
+        <div class="obra-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
+        <h3>Trocas</h3>
+        <p>Combine trocas com outros colecionadores, direto pelo app.</p>
+        <span class="status">Em construção</span>
+      </article>
+      <article class="obra">
+        <div class="fita" aria-hidden="true"><span>EM BREVE</span></div>
+        <div class="obra-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Android</h3>
+        <p>Depois do beta no iPhone. <a id="android" href="#">Quero ser avisado</a></p>
+        <span class="status">Na fila</span>
+      </article>
     </div>
     <p class="nota">Ideias em andamento: ainda não estão nesta versão de teste.</p>
   </section>
