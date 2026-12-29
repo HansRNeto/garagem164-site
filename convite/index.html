@@ -47,10 +47,10 @@
   .equipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
   .piloto { position: relative; overflow: hidden; background: linear-gradient(180deg, #24272d 0%, var(--cartao) 55%); border: 1px solid var(--linha); border-radius: 16px; padding: 26px 18px 30px; text-align: center; transition: transform .2s ease, border-color .2s ease; }
   .piloto:hover { transform: translateY(-3px); border-color: #ffd40066; }
-  .piloto::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--amarelo), var(--vermelho)); }
+  .piloto::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--amarelo); }
   .piloto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; opacity: .35; background: conic-gradient(#fff 25%, #0000 0 50%, #fff 0 75%, #0000 0) 0 0 / 10px 10px; }
   .piloto .numero { position: absolute; top: 8px; right: 12px; font: 800 italic 46px/1 "Barlow Condensed", sans-serif; color: transparent; -webkit-text-stroke: 1.5px #ffffff1f; letter-spacing: 1px; }
-  .piloto .foto { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; padding: 3px; background: conic-gradient(from 210deg, var(--amarelo), var(--vermelho), var(--amarelo)); box-shadow: 0 8px 22px #0006; }
+  .piloto .foto { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; padding: 3px; background: var(--amarelo); box-shadow: 0 8px 22px #0006; }
   .piloto .foto span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #34373e, #16181c 70%); color: var(--amarelo); font: 800 italic 30px/1 "Barlow Condensed", sans-serif; letter-spacing: 1px; }
   .piloto h3 { margin: 0; font: 800 italic 23px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--texto); }
   .piloto .cargo { display: inline-block; margin: 9px 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px solid #ffd40066; background: #ffd40014; color: var(--amarelo); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
