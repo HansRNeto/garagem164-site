@@ -77,13 +77,14 @@
   .qr #qrcode { background: #fff; padding: 10px; border-radius: 10px; line-height: 0; }
   .qr p { margin: 0; color: var(--fraco); }
   @media (hover: hover) and (min-width: 820px) { .qr.ativo { display: flex; } }
-  .telas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; margin: 0 -20px; padding-inline: 20px; scrollbar-width: none; }
+  .telas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; margin: 0 -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
   .telas::-webkit-scrollbar { display: none; }
   .tela { flex: 0 0 min(62vw, 240px); scroll-snap-align: start; margin: 0; }
   .moldura { border-radius: 30px; padding: 8px; background: #0b0c0e; border: 1px solid var(--linha); box-shadow: 0 18px 40px #00000066; }
   .moldura img { display: block; width: 100%; height: auto; border-radius: 23px; }
   .tela figcaption { margin-top: 10px; font-size: 14px; color: var(--fraco); }
   .tela figcaption strong { display: block; color: var(--texto); font-size: 16px; }
+  @media (max-width: 600px) { .setas { display: none !important; } }
   .setas { display: flex; gap: 8px; justify-content: flex-end; margin: -6px 0 6px; }
   .setas button { width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); font-size: 20px; cursor: pointer; }
   .antesdepois { display: grid; grid-template-columns: minmax(0, 0.66fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
