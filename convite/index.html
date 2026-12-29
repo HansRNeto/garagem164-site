@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garagem 1:64 · Convite para o beta</title>
+<meta name="claude:search" content="Página de convite para o teste beta de um app de coleção de miniaturas 1:64. Explica o app, mostra como instalar pelo TestFlight em três passos e responde dúvidas. Visual escuro de pista de corrida, com amarelo e faixa vermelha e branca. Também chamada de landing page de beta ou convite de testadores.">
+<meta name="description" content="Você foi convidado para testar o Garagem 1:64, o app para organizar sua coleção de miniaturas 1:64.">
+<meta property="og:title" content="Garagem 1:64 · Convite para o beta">
+<meta property="og:description" content="Organize sua coleção de miniaturas 1:64. Teste antes de todo mundo.">
+<meta name="theme-color" content="#15161a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --fundo:#15161a; --cartao:#1f2126; --cartao2:#272a30; --linha:#33363d; --texto:#f2f3f5; --fraco:#a7adb6; --amarelo:#ffd400; --vermelho:#e10600; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { color-scheme: dark; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.55 Barlow, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--amarelo); }
+  .faixa { height: 8px; background: repeating-linear-gradient(90deg, var(--vermelho) 0 22px, #fff 22px 44px); }
+  main { max-width: 760px; margin: 0 auto; padding: 0 20px 56px; }
+  .titulo { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800; letter-spacing: .5px; line-height: 1; text-transform: uppercase; }
+  header { padding: 40px 0 28px; }
+  .marca { font-size: 22px; color: var(--texto); }
+  .marca span { color: var(--amarelo); }
+  .selo { display: inline-block; margin-top: 22px; background: var(--amarelo); color: #16181c; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 10px; border-radius: 4px; }
+  h1 { font-size: clamp(40px, 9vw, 64px); margin: 14px 0 14px; }
+  .lead { font-size: 19px; color: #d9dce1; max-width: 34em; margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; }
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 27px; background: var(--amarelo); color: #16181c; font-weight: 700; font-size: 17px; text-decoration: none; border: 0; }
+  .botao[aria-disabled="true"] { background: var(--cartao2); color: var(--fraco); pointer-events: none; }
+  .botao.sec { background: transparent; color: var(--texto); border: 1.5px solid var(--linha); }
+  .nota { font-size: 14px; color: var(--fraco); margin: 10px 0 0; }
+  section { padding: 36px 0 4px; border-top: 1px solid var(--linha); margin-top: 28px; }
+  h2 { font-size: 30px; margin: 0 0 18px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .card { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 18px; }
+  .card h3 { margin: 12px 0 4px; font-size: 18px; }
+  .card p { margin: 0; color: var(--fraco); font-size: 15px; }
+  .icone { width: 42px; height: 42px; border-radius: 11px; background: #ffd4001f; display: flex; align-items: center; justify-content: center; }
+  ol.passos { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: p; }
+  ol.passos li { counter-increment: p; display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 16px; }
+  ol.passos li::before { content: counter(p); width: 48px; height: 48px; border-radius: 50%; background: var(--amarelo); color: #16181c; font: 800 italic 26px/48px "Barlow Condensed", sans-serif; text-align: center; }
+  ol.passos h3 { margin: 2px 0 4px; font-size: 18px; }
+  ol.passos p { margin: 0 0 10px; color: var(--fraco); font-size: 15px; }
+  ol.passos p:last-child { margin-bottom: 0; }
+  .qr { display: none; gap: 20px; align-items: center; background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 18px; margin-top: 14px; }
+  .qr #qrcode { background: #fff; padding: 10px; border-radius: 10px; line-height: 0; }
+  .qr p { margin: 0; color: var(--fraco); }
+  @media (hover: hover) and (min-width: 820px) { .qr.ativo { display: flex; } }
+  ul.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ul.lista li { position: relative; padding-left: 28px; color: #d9dce1; }
+  ul.lista li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 10px; height: 10px; border-radius: 2px; background: var(--amarelo); transform: rotate(45deg); }
+  details { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; }
+  details + details { margin-top: 8px; }
+  summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+  details p { margin: 10px 0 0; color: var(--fraco); }
+  footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--linha); color: var(--fraco); font-size: 13px; }
+  footer p { margin: 4px 0; }
+  :focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="faixa" aria-hidden="true"></div>
+<main>
+  <header>
+    <div class="titulo marca">GARAGEM <span>1:64</span></div>
+    <div class="selo">Convite · Beta fechado</div>
+    <h1 class="titulo">Sua coleção merece uma garagem.</h1>
+    <p class="lead">O Garagem 1:64 é um app feito por colecionadores para organizar coleções de miniaturas 1:64. Você foi convidado para testar antes do lançamento e ajudar a deixá-lo do jeito que a gente sempre quis.</p>
+    <div class="cta">
+      <a class="botao" id="entrar" href="#" aria-disabled="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        <span id="entrarTexto">Link liberado em breve</span>
+      </a>
+      <a class="botao sec" href="#como">Como instalar</a>
+    </div>
+    <p class="nota">Só para iPhone, pelo TestFlight, o app de testes da própria Apple.</p>
+    <div class="qr" id="qr">
+      <div id="qrcode" aria-label="QR code do convite"></div>
+      <p><strong style="color:var(--texto)">Está no computador?</strong><br>Aponte a câmera do iPhone para o código e siga os passos no celular.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="t-oque">
+    <h2 id="t-oque" class="titulo">O que dá para fazer</h2>
+    <div class="grade">
+      <div class="card">
+        <div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-6h10v6"/></svg></div>
+        <h3>Sua coleção organizada</h3>
+        <p>Mainline, Premium, RLC e especiais, com séries, wishlist, filtros e conquistas.</p>
+      </div>
+      <div class="card">
+        <div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
+        <h3>A versão certa</h3>
+        <p>Catálogo com mais de 44 mil versões. Ache pelo nome ou pelo código da cartela, até de carrinho solto.</p>
+      </div>
+      <div class="card">
+        <div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
+        <h3>Foto de estúdio</h3>
+        <p>Transforme a foto do celular numa imagem de estúdio, feita com IA.</p>
+      </div>
+      <div class="card">
+        <div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd400" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 6M18 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></div>
+        <h3>Comunidade</h3>
+        <p>Siga os amigos, veja as novidades da garagem deles e combine trocas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" aria-labelledby="t-como">
+    <h2 id="t-como" class="titulo">Como instalar em 3 passos</h2>
+    <ol class="passos">
+      <li>
+        <div>
+          <h3>Instale o TestFlight</h3>
+          <p>É o app gratuito da Apple para testar apps antes do lançamento.</p>
+          <p><a href="https://apps.apple.com/br/app/testflight/id899247664">Abrir o TestFlight na App Store</a></p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Abra o convite no iPhone</h3>
+          <p>Toque em <strong>Entrar no beta</strong>, no alto desta página, e depois em <strong>Aceitar</strong> no TestFlight.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Instale e abra o Garagem 1:64</h3>
+          <p>Toque em <strong>Instalar</strong>. O app funciona sem conta; crie uma para ter backup na nuvem, comunidade e foto de estúdio.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="t-esperar">
+    <h2 id="t-esperar" class="titulo">O que esperar do beta</h2>
+    <ul class="lista">
+      <li>É uma versão de teste: alguma coisa pode travar ou mudar de lugar. É exatamente isso que queremos descobrir com você.</li>
+      <li>Atualizações chegam sozinhas. Quando sair um build novo, o TestFlight avisa.</li>
+      <li>O que você cadastrar fica guardado e segue com você até a versão final.</li>
+      <li>Nada é cobrado durante o beta.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-feedback">
+    <h2 id="t-feedback" class="titulo">Sua opinião manda</h2>
+    <div class="grade">
+      <div class="card">
+        <h3>Achou um erro?</h3>
+        <p>Tire um print com o app aberto: o TestFlight oferece enviar o print como feedback do beta, e ele chega direto para a gente, junto com o modelo do aparelho.</p>
+      </div>
+      <div class="card" id="cardGrupo">
+        <h3>Ideias e dúvidas</h3>
+        <p>Fale com a gente no grupo dos testadores. <a id="linkGrupo" href="#">Entrar no grupo</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-faq">
+    <h2 id="t-faq" class="titulo">Perguntas rápidas</h2>
+    <details><summary>Preciso pagar alguma coisa?</summary><p>Não. O TestFlight é gratuito e o beta não tem cobrança.</p></details>
+    <details><summary>Tenho Android. Consigo testar?</summary><p>Ainda não. O beta começa pelo iPhone; a versão Android vem depois.</p></details>
+    <details><summary>Quanto tempo dura o teste?</summary><p>Cada versão de teste fica disponível por 90 dias e é renovada a cada atualização.</p></details>
+    <details><summary>E os meus dados?</summary><p>Sem conta, tudo fica só no seu celular. Com conta, a coleção é sua e só você vê os valores e as notas. Detalhes na <a href="../privacidade/">política de privacidade</a>.</p></details>
+  </section>
+
+  <footer>
+    <p><strong style="color:var(--texto)">Garagem 1:64</strong> · feito por colecionadores, para colecionadores.</p>
+    <p>App independente, sem ligação com fabricantes de miniaturas. Marcas citadas pertencem aos seus donos.</p>
+    <p id="contato"></p>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // Preencha quando a Apple aprovar o beta (TestFlight → Convidados → Testers → link público).
+  const LINK_TESTFLIGHT = '';
+  // Opcional: link do grupo de testadores (WhatsApp) e e-mail de contato.
+  const LINK_GRUPO = '';
+  const EMAIL_CONTATO = '';
+
+  const botao = document.getElementById('entrar');
+  if (LINK_TESTFLIGHT) {
+    botao.href = LINK_TESTFLIGHT;
+    botao.removeAttribute('aria-disabled');
+    document.getElementById('entrarTexto').textContent = 'Entrar no beta';
+    try {
+      new QRCode(document.getElementById('qrcode'), { text: location.href.split('#')[0], width: 132, height: 132, colorDark: '#15161a', colorLight: '#ffffff' });
+      document.getElementById('qr').classList.add('ativo');
+    } catch (e) { /* sem QR, segue a página */ }
+  }
+  if (LINK_GRUPO) document.getElementById('linkGrupo').href = LINK_GRUPO;
+  else document.getElementById('cardGrupo').querySelector('p').textContent = 'Responda a mensagem do convite: a gente lê tudo.';
+  if (EMAIL_CONTATO) {
+    const c = document.getElementById('contato');
+    c.innerHTML = 'Contato: <a></a>';
+    c.querySelector('a').href = 'mailto:' + EMAIL_CONTATO;
+    c.querySelector('a').textContent = EMAIL_CONTATO;
+  }
+</script>
+</body>
+</html>
