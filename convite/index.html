@@ -49,6 +49,20 @@
   .qr #qrcode { background: #fff; padding: 10px; border-radius: 10px; line-height: 0; }
   .qr p { margin: 0; color: var(--fraco); }
   @media (hover: hover) and (min-width: 820px) { .qr.ativo { display: flex; } }
+  .telas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; margin: 0 -20px; padding-inline: 20px; scrollbar-width: none; }
+  .telas::-webkit-scrollbar { display: none; }
+  .tela { flex: 0 0 min(62vw, 240px); scroll-snap-align: start; margin: 0; }
+  .moldura { border-radius: 30px; padding: 8px; background: #0b0c0e; border: 1px solid var(--linha); box-shadow: 0 18px 40px #00000066; }
+  .moldura img { display: block; width: 100%; height: auto; border-radius: 23px; }
+  .tela figcaption { margin-top: 10px; font-size: 14px; color: var(--fraco); }
+  .tela figcaption strong { display: block; color: var(--texto); font-size: 16px; }
+  .setas { display: flex; gap: 8px; justify-content: flex-end; margin: -6px 0 6px; }
+  .setas button { width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); font-size: 20px; cursor: pointer; }
+  .antesdepois { display: grid; grid-template-columns: minmax(0, 0.66fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+  .antesdepois figure { margin: 0; }
+  .antesdepois img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linha); }
+  .antesdepois figcaption { margin-top: 6px; font-size: 13px; color: var(--fraco); text-align: center; }
+  .seta { color: var(--amarelo); font-size: 26px; font-weight: 700; }
   ul.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
   ul.lista li { position: relative; padding-left: 28px; color: #d9dce1; }
   ul.lista li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 10px; height: 10px; border-radius: 2px; background: var(--amarelo); transform: rotate(45deg); }
@@ -82,6 +96,25 @@
       <p><strong style="color:var(--texto)">Está no computador?</strong><br>Aponte a câmera do iPhone para o código e siga os passos no celular.</p>
     </div>
   </header>
+
+  <section aria-labelledby="t-telas">
+    <h2 id="t-telas" class="titulo">Por dentro do app</h2>
+    <div class="setas"><button type="button" id="ant" aria-label="Tela anterior">‹</button><button type="button" id="prox" aria-label="Próxima tela">›</button></div>
+    <div class="telas" id="telas">
+      <figure class="tela"><div class="moldura"><img src="img/tela-colecao.jpg" alt="Tela da coleção com carrinhos em foto de estúdio, abas por linha e filtros" width="640" height="1306" loading="lazy"></div><figcaption><strong>Sua coleção</strong>Por linha, com busca, filtros e selos.</figcaption></figure>
+      <figure class="tela"><div class="moldura"><img src="img/tela-estudio.jpg" alt="Carrinho vermelho em foto de estúdio com fundo de garagem" width="640" height="1306" loading="lazy"></div><figcaption><strong>Foto de estúdio</strong>Fundos prontos: garagem, expositor, pista.</figcaption></figure>
+      <figure class="tela"><div class="moldura"><img src="img/tela-comunidade.jpg" alt="Feed da comunidade com novidades da garagem de um amigo" width="640" height="1306" loading="lazy"></div><figcaption><strong>Comunidade</strong>Veja as novidades da garagem dos amigos.</figcaption></figure>
+      <figure class="tela"><div class="moldura"><img src="img/tela-conquistas.jpg" alt="Tela de conquistas com medalhas de bronze, prata e ouro" width="640" height="1306" loading="lazy"></div><figcaption><strong>Conquistas</strong>48 medalhas para colecionar.</figcaption></figure>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 12px">Da foto do celular para o estúdio</h3>
+      <div class="antesdepois">
+        <figure><img src="img/antes.jpg" alt="Foto de celular de uma moto em miniatura ainda na embalagem" width="543" height="520" loading="lazy"><figcaption>Sua foto</figcaption></figure>
+        <span class="seta" aria-hidden="true">→</span>
+        <figure><img src="img/depois.jpg" alt="A mesma moto em miniatura em foto de estúdio, num expositor iluminado" width="831" height="520" loading="lazy"><figcaption>Versão de estúdio, com IA</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
   <section aria-labelledby="t-oque">
     <h2 id="t-oque" class="titulo">O que dá para fazer</h2>
@@ -181,6 +214,12 @@
   const LINK_GRUPO = '';
   const EMAIL_CONTATO = 'garagem164.contato@gmail.com';
 
+  const trilho = document.getElementById('telas');
+  const passo = () => (trilho.querySelector('.tela')?.getBoundingClientRect().width || 240) + 14;
+  document.getElementById('ant').addEventListener('click', () => trilho.scrollBy({ left: -passo(), behavior: 'smooth' }));
+  document.getElementById('prox').addEventListener('click', () => trilho.scrollBy({ left: passo(), behavior: 'smooth' }));
+  trilho.tabIndex = 0;
+  trilho.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') trilho.scrollBy({ left: passo() }); if (e.key === 'ArrowLeft') trilho.scrollBy({ left: -passo() }); });
   const botao = document.getElementById('entrar');
   if (LINK_TESTFLIGHT) {
     botao.href = LINK_TESTFLIGHT;
