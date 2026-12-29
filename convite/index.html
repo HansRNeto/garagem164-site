@@ -9,6 +9,16 @@
 <meta property="og:title" content="Garagem 1:64 · Convite para o beta">
 <meta property="og:description" content="Organize sua coleção de miniaturas 1:64. Teste antes de todo mundo.">
 <meta name="theme-color" content="#15161a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hansrneto.github.io/garagem164-site/convite/">
+<meta property="og:site_name" content="Garagem 1:64">
+<meta property="og:image" content="https://hansrneto.github.io/garagem164-site/convite/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ícone do Garagem 1:64 e duas telas do app, com o texto Convite para o beta">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +41,12 @@
   .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 27px; background: var(--amarelo); color: #16181c; font-weight: 700; font-size: 17px; text-decoration: none; border: 0; }
   .botao[aria-disabled="true"] { background: var(--cartao2); color: var(--fraco); pointer-events: none; }
   .botao.sec { background: transparent; color: var(--texto); border: 1.5px solid var(--linha); }
+  .turma { margin: 10px 0 0; color: var(--amarelo); font-weight: 600; font-size: 15px; }
+  .turma:empty { display: none; }
+  .breve { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .5px; color: #16181c; background: var(--fraco); border-radius: 4px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+  .dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .pessoa { display: flex; gap: 14px; align-items: center; }
+  .avatar { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--amarelo); color: #16181c; display: flex; align-items: center; justify-content: center; font: 800 italic 22px "Barlow Condensed", sans-serif; }
   .nota { font-size: 14px; color: var(--fraco); margin: 10px 0 0; }
   section { padding: 36px 0 4px; border-top: 1px solid var(--linha); margin-top: 28px; }
   h2 { font-size: 30px; margin: 0 0 18px; }
@@ -81,6 +97,7 @@
   <header>
     <div class="titulo marca">GARAGEM <span>1:64</span></div>
     <div class="selo">Convite · Beta fechado</div>
+    <p class="turma" id="turma"></p>
     <h1 class="titulo">Sua coleção merece uma garagem.</h1>
     <p class="lead">O Garagem 1:64 é um app feito por colecionadores para organizar coleções de miniaturas 1:64. Você foi convidado para testar antes do lançamento e ajudar a deixá-lo do jeito que a gente sempre quis.</p>
     <div class="cta">
@@ -191,10 +208,30 @@
     </div>
   </section>
 
+  <section aria-labelledby="t-vem">
+    <h2 id="t-vem" class="titulo">Vem aí</h2>
+    <div class="grade">
+      <div class="card"><h3>Alerta de lançamentos <span class="breve">EM BREVE</span></h3><p>Aviso quando sair um carrinho da sua wishlist.</p></div>
+      <div class="card"><h3>Lojas parceiras <span class="breve">EM BREVE</span></h3><p>Veja o que chegou nas lojas perto de você e reserve.</p></div>
+      <div class="card"><h3>Trocas <span class="breve">EM BREVE</span></h3><p>Combine trocas com outros colecionadores, direto pelo app.</p></div>
+      <div class="card"><h3>Android <span class="breve">EM BREVE</span></h3><p>A versão para Android vem depois do beta no iPhone. <a id="android" href="#">Quero ser avisado</a></p></div>
+    </div>
+    <p class="nota">Ideias em andamento: ainda não estão nesta versão de teste.</p>
+  </section>
+
+  <section aria-labelledby="t-quem">
+    <h2 id="t-quem" class="titulo">Quem está por trás</h2>
+    <p style="margin:0 0 16px;color:#d9dce1;max-width:40em">O Garagem 1:64 é um projeto independente, feito por quem coleciona. A gente sentia falta de um lugar para organizar a coleção, achar a versão certa de cada carrinho e trocar com os amigos, então resolveu construir.</p>
+    <div class="dupla">
+      <div class="card pessoa"><div class="avatar" aria-hidden="true">H</div><div><h3 style="margin:0">Hans Rosst</h3><p>Colecionador e desenvolvedor do app.</p></div></div>
+      <div class="card pessoa"><div class="avatar" aria-hidden="true">E</div><div><h3 style="margin:0">Ediel Pinheiro</h3><p>Colecionador e cofundador do projeto.</p></div></div>
+    </div>
+  </section>
+
   <section aria-labelledby="t-faq">
     <h2 id="t-faq" class="titulo">Perguntas rápidas</h2>
     <details><summary>Preciso pagar alguma coisa?</summary><p>Não. O TestFlight é gratuito e o beta não tem cobrança.</p></details>
-    <details><summary>Tenho Android. Consigo testar?</summary><p>Ainda não. O beta começa pelo iPhone; a versão Android vem depois.</p></details>
+    <details><summary>Tenho Android. Consigo testar?</summary><p>Ainda não. O beta começa pelo iPhone; a versão Android vem depois. <a id="android2" href="#">Me avise quando sair</a>.</p></details>
     <details><summary>Quanto tempo dura o teste?</summary><p>Cada versão de teste fica disponível por 90 dias e é renovada a cada atualização.</p></details>
     <details><summary>E os meus dados?</summary><p>Sem conta, tudo fica só no seu celular. Com conta, a coleção é sua e só você vê os valores e as notas. Detalhes na <a href="../privacidade/">política de privacidade</a>.</p></details>
   </section>
@@ -213,6 +250,9 @@
   // Opcional: link do grupo de testadores (WhatsApp) e e-mail de contato.
   const LINK_GRUPO = '';
   const EMAIL_CONTATO = 'garagem164.contato@gmail.com';
+  // Primeira turma: deixe VAGAS = 0 para esconder a linha.
+  const VAGAS = 30;
+  const PRAZO = '31 de janeiro';
 
   const trilho = document.getElementById('telas');
   const passo = () => (trilho.querySelector('.tela')?.getBoundingClientRect().width || 240) + 14;
@@ -230,6 +270,9 @@
       document.getElementById('qr').classList.add('ativo');
     } catch (e) { /* sem QR, segue a página */ }
   }
+  if (VAGAS) document.getElementById('turma').textContent = `Primeira turma: ${VAGAS} vagas · teste até ${PRAZO}`;
+  const avisoAndroid = 'mailto:' + EMAIL_CONTATO + '?subject=' + encodeURIComponent('Quero o Garagem 1:64 no Android') + '&body=' + encodeURIComponent('Oi! Tenho Android e quero ser avisado quando o app sair.');
+  for (const id of ['android', 'android2']) { const a = document.getElementById(id); a.href = avisoAndroid; a.title = EMAIL_CONTATO; }
   if (LINK_GRUPO) document.getElementById('linkGrupo').href = LINK_GRUPO;
   else document.getElementById('cardGrupo').querySelector('p').textContent = 'Responda a mensagem do convite: a gente lê tudo.';
   if (EMAIL_CONTATO) {
