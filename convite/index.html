@@ -34,6 +34,8 @@
   header { padding: 40px 0 28px; }
   .marca { font-size: 22px; color: var(--texto); }
   .marca span { color: var(--amarelo); }
+  .topo { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 6px 18px #0007, 0 0 0 1px #ffffff14; }
   .selo { display: inline-block; margin-top: 22px; background: var(--amarelo); color: #16181c; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 10px; border-radius: 4px; }
   h1 { font-size: clamp(40px, 9vw, 64px); margin: 14px 0 14px; }
   .lead { font-size: 19px; color: #d9dce1; max-width: 34em; margin: 0; }
@@ -118,7 +120,7 @@
 <div class="faixa" aria-hidden="true"></div>
 <main>
   <header>
-    <div class="titulo marca">ESTANTE <span>1:64</span></div>
+    <div class="topo"><img class="logo" src="icone.png" alt="" width="56" height="56"><div class="titulo marca">ESTANTE <span>1:64</span></div></div>
     <div class="selo">Convite · Beta fechado</div>
     <p class="turma" id="turma"></p>
     <h1 class="titulo">Sua coleção merece uma garagem.</h1>
